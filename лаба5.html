@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Дата рождения</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 30px;
+            background-image: url("background.png");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;   
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .container {
+            width: 650px;
+            margin: auto;
+        }
+
+        .form-block {
+            background-color: white;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .form-block h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 7px;
+            margin-top: 5px;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+        }
+
+        input[readonly] {
+            background-color: #eee;
+        }
+
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Дата рождения</h1>
+
+<div class="container">
+
+    <div class="form-block">
+        <h2>Ввод данных</h2>
+
+        <label>
+            День:
+            <input type="number" id="day" value="1">
+        </label>
+
+        <label>
+            Месяц:
+            <select id="month">
+                <option value="0">Январь</option>
+                <option value="1">Февраль</option>
+                <option value="2">Март</option>
+                <option value="3">Апрель</option>
+                <option value="4">Май</option>
+                <option value="5">Июнь</option>
+                <option value="6">Июль</option>
+                <option value="7">Август</option>
+                <option value="8">Сентябрь</option>
+                <option value="9">Октябрь</option>
+                <option value="10">Ноябрь</option>
+                <option value="11">Декабрь</option>
+            </select>
+        </label>
+
+        <label>
+            Год:
+            <input type="number" id="year" value="2000">
+        </label>
+
+        <button onclick="processData()">Рассчитать возраст</button>
+    </div>
+
+    <div class="form-block">
+        <h2>Результат</h2>
+
+        <label>
+            Дата рождения:
+            <input type="text" id="birthDate" readonly>
+        </label>
+
+        <label>
+            Возраст:
+            <input type="text" id="age" readonly>
+        </label>
+    </div>
+
+</div>
+
+<script>
+function isLeapYear(year) {
+    return (year % 4 === 0);
+}
+
+function daysInMonth(month, year) {
+    const days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    if (month === 1 && isLeapYear(year)) {
+        return 29;
+    }
+    return days[month];
+}
+
+function calculateAge(day, month, year) {
+    let today = new Date();
+    let age = today.getFullYear() - year;
+
+    if (
+        today.getMonth() < month ||
+        (today.getMonth() === month && today.getDate() < day)
+    ) {
+        age--;
+    }
+    return age;
+}
+
+function processData() {
+    let day = parseInt(document.getElementById("day").value);
+    let month = parseInt(document.getElementById("month").value);
+    let year = parseInt(document.getElementById("year").value);
+
+    if (year < 1900) year = 1900;
+    if (year > 2014) year = 2014;
+
+    let maxDay = daysInMonth(month, year);
+    if (day < 1) day = 1;
+    if (day > maxDay) day = maxDay;
+
+    let age = calculateAge(day, month, year);
+
+    document.getElementById("birthDate").value = day + "." + (month + 1) + "." + year;
+
+    document.getElementById("age").value = age + " лет";
+}
+</script>
+
+</body>
+</html>
